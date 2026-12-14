@@ -60,7 +60,7 @@ I'm a developer passionate about building modern web applications and exploring 
 
 ## 📈 Contribution Graph
 
-![Contribution Graph](https://github-readme-activity-graph.vercel.app/graph?username=shantokarmoker8&theme=github-compact&hide_border=true)
+![Contribution Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=shantokarmoker8&theme=github-compact&hide_border=true)
 
 ## 🌐 Connect With Me
 
