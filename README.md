@@ -50,9 +50,7 @@ I'm a developer passionate about building modern web applications and exploring 
 
 ## 📊 GitHub Statistics
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=shantokarmoker8&show_icons=true&theme=github_dark&hide_border=true)
-
-![Most Used Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=shantokarmoker8&layout=compact&theme=github_dark&hide_border=true)
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=shantokarmoker8&show_icons=true&theme=github_dark&hide_border=true) ![Most Used Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=shantokarmoker8&layout=compact&theme=github_dark&hide_border=true)
 
 ## 🔥 Contribution Streak
 
