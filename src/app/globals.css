@@ -27,3 +27,23 @@ body {
   font-family: var(--font-poppins), sans-serif;
   margin: 0;
 }
+
+/* About Section - Swiper Pagination */
+.about-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.about-swiper .swiper-pagination-bullet {
+  width: 7px;
+  height: 7px;
+  background: #147744;
+  opacity: 0.25;
+  transition: all 0.3s ease;
+}
+
+.about-swiper .swiper-pagination-bullet-active {
+  width: 20px;
+  border-radius: 10px;
+  background: #147744;
+  opacity: 1;
+}
