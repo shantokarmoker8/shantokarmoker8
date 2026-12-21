@@ -20,7 +20,8 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 z-50 w-full border-b border-black/5 bg-white/95 backdrop-blur">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link href="#home" className="text-xl font-bold tracking-tight">
-          Shanto<span className="text-primary">.</span>
+          <span className="text-black">Shanto</span>{" "}
+          <span className="text-primary">Karmoker</span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">

@@ -133,7 +133,7 @@ export default function Hero() {
           }}
           className="flex w-full items-center justify-center md:h-full md:justify-end"
         >
-          <div className="relative aspect-square w-[210px] max-w-full overflow-hidden rounded-xl sm:w-[260px] md:w-full md:max-w-[min(100%,520px)] md:max-h-[calc(100svh-8rem)] md:rounded-2xl">
+          <div className="relative aspect-square w-[270px] max-w-full overflow-hidden rounded-xl sm:w-[300px] md:w-full md:max-w-[min(100%,520px)] md:max-h-[calc(100svh-8rem)] md:rounded-2xl">
             <Image
               src={heroImage}
               alt="Shanto Karmoker"

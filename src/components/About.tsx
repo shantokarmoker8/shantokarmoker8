@@ -47,14 +47,14 @@ export default function About() {
             <span className="text-primary">Digital Solutions</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-justify text-sm leading-7 text-black/70 sm:text-base sm:leading-8 lg:mx-0">
+          <p className="mx-auto mt-5 max-w-2xl text-justify text-sm leading-7 text-black/70 sm:text-base sm:leading-8 lg:mx-0 lg:text-left">
             I&apos;m a developer passionate about building modern web
             applications and intelligent automation solutions. I enjoy working
             with frontend and backend technologies to create functional,
             user-friendly digital experiences.
           </p>
 
-          <p className="mx-auto mt-3 max-w-2xl text-justify text-sm leading-7 text-black/70 sm:text-base sm:leading-8 lg:mx-0">
+          <p className="mx-auto mt-3 max-w-2xl text-justify text-sm leading-7 text-black/70 sm:text-base sm:leading-8 lg:mx-0 lg:text-left">
             Alongside web development, I&apos;m exploring AI-powered
             applications and workflow automation using tools like LangChain,
             n8n, and Zapier. I believe in continuous learning, experimenting
@@ -91,11 +91,11 @@ export default function About() {
                   <div className="h-full min-h-[190px] rounded-2xl border border-black/10 bg-[#e6e8e5] p-5 text-left">
                     <Icon className="text-2xl text-primary" />
 
-                    <h3 className="mt-4 text-center text-base font-semibold leading-6 text-black">
+                    <h3 className="mt-4 text-left text-base font-semibold leading-6 text-black">
                       {item.title}
                     </h3>
 
-                    <p className="mt-2 text-justify text-sm leading-6 text-black/65">
+                    <p className="mt-2 text-left text-sm leading-6 text-black/65">
                       {item.description}
                     </p>
                   </div>
@@ -121,15 +121,15 @@ export default function About() {
                   delay: index * 0.1,
                 }}
                 whileHover={{ y: -5 }}
-                className="rounded-2xl border border-black/10 bg-[#e6e8e5] p-6 transition-shadow duration-300 hover:shadow-lg"
+                className="rounded-2xl border border-black/10 bg-[#e6e8e5] p-6 text-left transition-shadow duration-300 hover:shadow-lg"
               >
                 <Icon className="text-2xl text-primary" />
 
-                <h3 className="mt-4 text-base font-semibold leading-6 text-black">
+                <h3 className="mt-4 text-left text-base font-semibold leading-6 text-black">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-black/65">
+                <p className="mt-2 text-left text-sm leading-6 text-black/65">
                   {item.description}
                 </p>
               </motion.div>
