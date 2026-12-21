@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Poppins } from "next/font/google";
 import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+});
 
 export const metadata: Metadata = {
   title: "Shanto Karmoker | Web Application Developer",
   description:
-    "Shanto Karmoker is a Web Application Developer focused on building modern web applications and AI automation solutions.",
+    "Shanto Karmoker is a Web Application Developer focused on modern web applications and AI automation solutions.",
   keywords: [
     "Shanto Karmoker",
     "Web Application Developer",
@@ -18,10 +24,16 @@ export const metadata: Metadata = {
   creator: "Shanto Karmoker",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col antialiased">{children}</body>
+      <body className={`${poppins.variable} min-h-screen antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }

@@ -39,7 +39,7 @@ export default function Navbar() {
           href="#contact"
           className="hidden rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-800 md:inline-flex"
         >
-          Let's Talk
+          Let&apos;s Talk
         </a>
 
         <button
