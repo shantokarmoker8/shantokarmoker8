@@ -2,7 +2,7 @@
 
 ### Web Application Developer | AI Automation
 
-![GitHub Banner](https://media.licdn.com/dms/image/v2/D5616AQF9uoXb9riHnQ/profile-displaybackgroundimage-shrink_200_800/B56aJuf.GTG4AQ-/0/1797150204549?e=1798675200&v=beta&t=dCBhILE0s6LSxseqvRhX4GmelAmRd4NAlH-UrSkpZQ8)
+![GitHub Banner](assets/img/github.gif)
 
 ---
 
