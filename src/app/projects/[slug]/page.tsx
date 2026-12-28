@@ -1,52 +1,26 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
+
 import {
   FiGithub,
   FiExternalLink,
   FiArrowLeft,
-  FiImage,
+  FiCheckCircle,
+  FiTarget,
+  FiLayers,
+  FiTool,
+  FiCode,
+  FiMonitor,
 } from "react-icons/fi";
 
-const projects = [
-  {
-    id: "cash-khata",
-    title: "Cash Khata",
-    description:
-      "A digital cash management application designed to track transactions and manage daily financial records efficiently.",
-    images: [] as string[],
-    technologies: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/shantokarmoker8/cash-khata",
-    live: "",
-  },
-  {
-    id: "mobile-shop-management",
-    title: "Mobile Shop Management",
-    description:
-      "A shop management solution for organizing products, tracking sales, and managing daily business operations.",
-    images: [] as string[],
-    technologies: ["React", "Express", "MongoDB", "Tailwind CSS"],
-    github: "https://github.com/shantokarmoker8/mobile-shop-management",
-    live: "",
-  },
-  {
-    id: "eventhive",
-    title: "EventHive",
-    description:
-      "An event management platform designed to manage events, bookings, and attendee information through APIs.",
-    images: [] as string[],
-    technologies: ["Node.js", "Express", "TypeScript", "PostgreSQL"],
-    github: "https://github.com/shantokarmoker8/learnNodeJs",
-    live: "",
-  },
-];
-
-type Project = (typeof projects)[number];
+import { projects, getProjectBySlug } from "@/data/projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
-    slug: project.id,
+    slug: project.slug,
   }));
 }
 
@@ -57,7 +31,7 @@ export default async function ProjectDetailsPage({
 }) {
   const { slug } = await params;
 
-  const project = projects.find((item) => item.id === slug);
+  const project = getProjectBySlug(slug);
 
   if (!project) {
     notFound();
@@ -69,6 +43,7 @@ export default async function ProjectDetailsPage({
 
       <section className="w-full bg-white pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 md:px-12 lg:px-16">
+
           {/* Back Navigation */}
           <Link
             href="/projects"
@@ -81,7 +56,7 @@ export default async function ProjectDetailsPage({
           {/* Project Header */}
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
-              Project Details
+              {project.category}
             </p>
 
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-black sm:text-4xl lg:text-5xl">
@@ -94,19 +69,33 @@ export default async function ProjectDetailsPage({
 
             {/* Project Links */}
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-800"
-              >
-                <FiGithub />
-                GitHub Repository
-              </a>
-
-              {project.live && (
+              {project.links.github && (
                 <a
-                  href={project.live}
+                  href={project.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-800"
+                >
+                  <FiGithub />
+                  GitHub
+                </a>
+              )}
+
+              {project.links.backendGithub && (
+                <a
+                  href={project.links.backendGithub}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-black/15 px-5 py-3 text-sm font-semibold text-black transition-colors hover:border-primary hover:text-primary"
+                >
+                  <FiGithub />
+                  Backend Repository
+                </a>
+              )}
+
+              {project.links.live && (
+                <a
+                  href={project.links.live}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-md border border-black/15 px-5 py-3 text-sm font-semibold text-black transition-colors hover:border-primary hover:text-primary"
@@ -118,56 +107,51 @@ export default async function ProjectDetailsPage({
             </div>
           </div>
 
-          {/* Project Images */}
+          {/* Project Preview */}
           <div className="mt-10 sm:mt-14">
             <h2 className="mb-5 text-xl font-semibold text-black">
               Project Preview
             </h2>
 
-            {project.images.length > 0 ? (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                {project.images.map((image, index) => (
-                  <div
-                    key={`${image}-${index}`}
-                    className="overflow-hidden rounded-2xl border border-black/10 bg-[#e6e8e5]"
-                  >
-                    <img
-                      src={image}
-                      alt={`${project.title} screenshot ${index + 1}`}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-3 rounded-2xl border border-black/10 bg-[#e6e8e5] text-black/35">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/70">
-                  <FiImage className="text-3xl" />
-                </div>
-
-                <span className="text-xs font-medium uppercase tracking-[0.15em]">
-                  Project Preview
-                </span>
-              </div>
-            )}
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-black/10 bg-[#e6e8e5]">
+              <Image
+                src={project.image}
+                alt={`${project.title} preview`}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 1200px"
+                className="object-cover"
+              />
+            </div>
           </div>
 
-          {/* Project Information */}
+          {/* Project Overview & Technologies */}
           <div className="mt-10 grid grid-cols-1 gap-8 border-t border-black/10 pt-8 md:grid-cols-2">
+
+            {/* About */}
             <div>
-              <h2 className="text-xl font-semibold text-black">
-                About the Project
-              </h2>
+              <div className="flex items-center gap-2">
+                <FiLayers className="text-xl text-primary" />
+
+                <h2 className="text-xl font-semibold text-black">
+                  About the Project
+                </h2>
+              </div>
 
               <p className="mt-4 text-sm leading-7 text-black/65">
                 {project.description}
               </p>
             </div>
 
+            {/* Technologies */}
             <div>
-              <h2 className="text-xl font-semibold text-black">
-                Technologies Used
-              </h2>
+              <div className="flex items-center gap-2">
+                <FiCode className="text-xl text-primary" />
+
+                <h2 className="text-xl font-semibold text-black">
+                  Technologies Used
+                </h2>
+              </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((technology) => (
@@ -182,6 +166,124 @@ export default async function ProjectDetailsPage({
             </div>
           </div>
 
+          {/* Key Features */}
+          <div className="mt-12 border-t border-black/10 pt-8">
+            <div className="flex items-center gap-2">
+              <FiCheckCircle className="text-xl text-primary" />
+
+              <h2 className="text-xl font-semibold text-black">
+                Key Features
+              </h2>
+            </div>
+
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {project.features.map((feature, index) => (
+                <li
+                  key={index}
+                  className="flex items-start gap-3 text-sm leading-7 text-black/65"
+                >
+                  <FiCheckCircle className="mt-1 shrink-0 text-primary" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Challenges */}
+          <div className="mt-12 border-t border-black/10 pt-8">
+            <div className="flex items-center gap-2">
+              <FiTool className="text-xl text-primary" />
+
+              <h2 className="text-xl font-semibold text-black">
+                Challenges
+              </h2>
+            </div>
+
+            <ul className="mt-5 space-y-4">
+              {project.challenges.map((challenge, index) => (
+                <li
+                  key={index}
+                  className="flex items-start gap-3 text-sm leading-7 text-black/65"
+                >
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                  {challenge}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Future Improvements */}
+          <div className="mt-12 border-t border-black/10 pt-8">
+            <div className="flex items-center gap-2">
+              <FiTarget className="text-xl text-primary" />
+
+              <h2 className="text-xl font-semibold text-black">
+                Future Improvements
+              </h2>
+            </div>
+
+            <ul className="mt-5 space-y-4">
+              {project.futureImprovements.map((improvement, index) => (
+                <li
+                  key={index}
+                  className="flex items-start gap-3 text-sm leading-7 text-black/65"
+                >
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                  {improvement}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Game Controls - Moto Rush */}
+          {project.controls && project.controls.length > 0 && (
+            <div className="mt-12 border-t border-black/10 pt-8">
+              <div className="flex items-center gap-2">
+                <FiMonitor className="text-xl text-primary" />
+
+                <h2 className="text-xl font-semibold text-black">
+                  Game Controls
+                </h2>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {project.controls.map((control, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between gap-4 rounded-lg border border-black/10 bg-[#e6e8e5] p-4"
+                  >
+                    <span className="rounded-md bg-white px-3 py-2 text-sm font-bold text-primary">
+                      {control.key}
+                    </span>
+
+                    <span className="text-sm text-black/65">
+                      {control.action}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Certificate */}
+          {project.links.certificate && (
+            <div className="mt-12 border-t border-black/10 pt-8">
+              <h2 className="text-xl font-semibold text-black">
+                Related Certification
+              </h2>
+
+              <a
+                href={project.links.certificate}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-green-800"
+              >
+                <FiExternalLink />
+                View Certificate
+              </a>
+            </div>
+          )}
+
           {/* Back to Projects */}
           <div className="mt-12 border-t border-black/10 pt-8">
             <Link
@@ -192,6 +294,7 @@ export default async function ProjectDetailsPage({
               Explore More Projects
             </Link>
           </div>
+
         </div>
       </section>
     </main>

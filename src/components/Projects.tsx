@@ -1,17 +1,14 @@
-
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
+
 import {
   FiGithub,
   FiExternalLink,
   FiArrowRight,
-  FiChevronLeft,
-  FiChevronRight,
   FiArrowUpRight,
-  FiImage,
 } from "react-icons/fi";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -20,130 +17,24 @@ import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
-const projects = [
-  {
-    id: "cash-khata",
-    title: "Cash Khata",
-    description:
-      "A digital cash management application designed to track transactions and manage daily financial records efficiently.",
-    images: [] as string[],
-    technologies: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/shantokarmoker8/cash-khata",
-    live: "",
-  },
-  {
-    id: "mobile-shop-management",
-    title: "Mobile Shop Management",
-    description:
-      "A shop management solution for organizing products, tracking sales, and managing daily business operations.",
-    images: [] as string[],
-    technologies: ["React", "Express", "MongoDB", "Tailwind CSS"],
-    github: "https://github.com/shantokarmoker8/mobile-shop-management",
-    live: "",
-  },
-  {
-    id: "eventhive",
-    title: "EventHive",
-    description:
-      "An event management platform designed to manage events, bookings, and attendee information through APIs.",
-    images: [] as string[],
-    technologies: ["Node.js", "Express", "TypeScript", "PostgreSQL"],
-    github: "https://github.com/shantokarmoker8/learnNodeJs",
-    live: "",
-  },
-];
-
-type Project = (typeof projects)[number];
-
-function ProjectImageCarousel({
-  images,
-  title,
-}: {
-  images: string[];
-  title: string;
-}) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const previousImage = () => {
-    setActiveIndex((current) =>
-      current === 0 ? images.length - 1 : current - 1
-    );
-  };
-
-  const nextImage = () => {
-    setActiveIndex((current) =>
-      current === images.length - 1 ? 0 : current + 1
-    );
-  };
-
-  return (
-    <div className="relative aspect-[16/8] w-full shrink-0 overflow-hidden bg-[#dfe3df]">
-      {images.length > 0 ? (
-        <>
-          <img
-            src={images[activeIndex]}
-            alt={`${title} screenshot ${activeIndex + 1}`}
-            className="h-full w-full object-cover"
-          />
-
-          {images.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={previousImage}
-                aria-label="Previous image"
-                className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow transition-colors hover:bg-primary hover:text-white"
-              >
-                <FiChevronLeft />
-              </button>
-
-              <button
-                type="button"
-                onClick={nextImage}
-                aria-label="Next image"
-                className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow transition-colors hover:bg-primary hover:text-white"
-              >
-                <FiChevronRight />
-              </button>
-
-              <div className="absolute bottom-3 left-0 flex w-full justify-center gap-2">
-                {images.map((image, index) => (
-                  <button
-                    key={`${image}-${index}`}
-                    type="button"
-                    onClick={() => setActiveIndex(index)}
-                    aria-label={`Show image ${index + 1}`}
-                    className={`h-2 rounded-full transition-all ${
-                      activeIndex === index
-                        ? "w-5 bg-primary"
-                        : "w-2 bg-white/80"
-                    }`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-        </>
-      ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-black/35">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/70">
-            <FiImage className="text-2xl" />
-          </div>
-
-          <span className="text-[10px] font-medium uppercase tracking-[0.15em]">
-            Project Preview
-          </span>
-        </div>
-      )}
-    </div>
-  );
-}
+import { projects } from "@/data/projects";
+import type { Project } from "@/types/project";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group flex h-[440px] w-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-[#e6e8e5] transition-shadow duration-300 hover:shadow-xl sm:h-[460px] lg:h-[480px]">
-      <ProjectImageCarousel images={project.images} title={project.title} />
+      {/* Project Image */}
+      <div className="relative aspect-[16/8] w-full shrink-0 overflow-hidden bg-[#dfe3df]">
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
 
+      {/* Project Information */}
       <div className="flex min-h-0 flex-1 flex-col p-4 sm:p-5">
         <h3 className="line-clamp-2 min-h-[48px] text-xl font-semibold leading-6 text-black">
           {project.title}
@@ -153,6 +44,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.description}
         </p>
 
+        {/* Technologies */}
         <div className="mt-3 h-[76px] shrink-0 overflow-hidden border-t border-black/10 pt-3">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-black/45">
             Technologies
@@ -170,52 +62,44 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         </div>
 
+        {/* Project Links */}
         <div className="mt-auto grid grid-cols-3 gap-2 border-t border-black/10 pt-3">
           <a
-            href={project.github}
+            href={project.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-            className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md border border-black/15 px-2 py-2.5 text-xs font-semibold text-black transition-colors hover:border-primary hover:text-primary"
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-black/10 bg-white px-2 py-2 text-xs font-medium text-black transition-colors hover:bg-black hover:text-white"
           >
-            <FiGithub className="shrink-0 text-base" />
+            <FiGithub />
             <span className="hidden sm:inline">GitHub</span>
           </a>
 
-          {project.live ? (
+          {project.links.live ? (
             <a
-              href={project.live}
+              href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Live Demo"
-              title="Live Demo"
-              className="inline-flex min-w-0 items-center justify-center gap-1 rounded-md border border-black/15 px-2 py-2.5 text-xs font-semibold text-black transition-colors hover:border-primary hover:text-primary"
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-black/10 bg-white px-2 py-2 text-xs font-medium text-black transition-colors hover:bg-black hover:text-white"
             >
-              <FiExternalLink className="shrink-0 text-base" />
+              <FiExternalLink />
               <span className="hidden sm:inline">Live Demo</span>
             </a>
           ) : (
             <button
-              type="button"
               disabled
-              aria-label="Live Demo unavailable"
-              title="Live Demo unavailable"
-              className="inline-flex min-w-0 cursor-not-allowed items-center justify-center gap-1 rounded-md border border-black/10 px-2 py-2.5 text-xs font-semibold text-black/35"
+              className="flex cursor-not-allowed items-center justify-center gap-1.5 rounded-lg border border-black/10 bg-white px-2 py-2 text-xs font-medium text-black/40"
             >
-              <FiExternalLink className="shrink-0 text-base" />
+              <FiExternalLink />
               <span className="hidden sm:inline">Live Demo</span>
             </button>
           )}
 
           <Link
-            href={`/projects/${project.id}`}
-            aria-label="Project Details"
-            title="Project Details"
-            className="inline-flex min-w-0 items-center justify-center gap-1 rounded-md bg-primary px-2 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+            href={`/projects/${project.slug}`}
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-[#183b2b] px-2 py-2 text-xs font-medium text-white transition-colors hover:bg-black"
           >
             <span className="hidden sm:inline">Details</span>
-            <FiArrowUpRight className="shrink-0 text-base" />
+            <FiArrowUpRight />
           </Link>
         </div>
       </div>
@@ -224,63 +108,67 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export default function Projects() {
+  // Homepage-এ শুধু প্রথম ৩টি project দেখাবে
+  const recentProjects = projects.slice(0, 3);
+
   return (
-    <section id="projects" className="w-full bg-white py-8 sm:py-10 lg:py-12">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-        <div className="mb-6 flex flex-col gap-3 sm:mb-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
-              My Recent Work
+    <section
+      id="projects"
+      className="bg-white px-4 py-20 sm:px-6 lg:px-8"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Section Heading */}
+        <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#183b2b]">
+              My Work
             </p>
 
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-black sm:text-4xl lg:text-[46px]">
-              Featured <span className="text-primary">Projects</span>
+            <h2 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
+              Featured Projects
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-black/65 sm:text-base">
-              A selection of projects that reflect my learning, development
-              skills, and practical experience.
+            <p className="mt-3 max-w-xl text-sm leading-6 text-black/60 sm:text-base">
+              A selection of projects I've built while learning and
+              exploring modern web technologies.
             </p>
           </div>
 
           <Link
             href="/projects"
-            className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-green-800"
+            className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#183b2b] transition-colors hover:text-black"
           >
             View All Projects
             <FiArrowRight />
           </Link>
         </div>
 
+        {/* Mobile Slider */}
         <div className="lg:hidden">
           <Swiper
             modules={[Pagination]}
-            spaceBetween={14}
-            slidesPerView={1.08}
-            centeredSlides
+            spaceBetween={16}
+            slidesPerView={1.1}
             pagination={{ clickable: true }}
             breakpoints={{
-              480: {
-                slidesPerView: 1.4,
-                spaceBetween: 16,
-              },
               640: {
-                slidesPerView: 1.8,
-                spaceBetween: 18,
+                slidesPerView: 2,
+                spaceBetween: 20,
               },
             }}
-            className="about-swiper !pb-8"
+            className="!pb-12"
           >
-            {projects.map((project) => (
-              <SwiperSlide key={project.id} className="h-auto">
+            {recentProjects.map((project) => (
+              <SwiperSlide key={project.id}>
                 <ProjectCard project={project} />
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
 
-        <div className="hidden grid-cols-3 gap-7 lg:grid">
-          {projects.map((project, index) => (
+        {/* Desktop Grid */}
+        <div className="hidden grid-cols-3 gap-6 lg:grid">
+          {recentProjects.map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 25 }}
@@ -290,7 +178,6 @@ export default function Projects() {
                 duration: 0.5,
                 delay: index * 0.1,
               }}
-              className="h-full"
             >
               <ProjectCard project={project} />
             </motion.div>

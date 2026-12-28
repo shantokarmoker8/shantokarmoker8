@@ -1,10 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
-import heroImage from "../../assets/img/hero.png";
 
 const fadeUp = {
   hidden: {
@@ -28,6 +28,7 @@ export default function Hero() {
       className="min-h-[100svh] w-full overflow-hidden bg-background md:h-[100svh]"
     >
       <div className="mx-auto grid min-h-[100svh] w-full max-w-[1440px] grid-cols-1 items-center gap-4 px-5 pb-3 pt-24 sm:gap-5 sm:px-8 sm:pb-5 md:h-full md:min-h-0 md:grid-cols-2 md:gap-8 md:px-12 md:pb-8 md:pt-24 lg:gap-12 lg:px-16 xl:px-20">
+
         {/* Left Content */}
         <motion.div
           initial="hidden"
@@ -135,7 +136,7 @@ export default function Hero() {
         >
           <div className="relative aspect-square w-[270px] max-w-full overflow-hidden rounded-xl sm:w-[300px] md:w-full md:max-w-[min(100%,520px)] md:max-h-[calc(100svh-8rem)] md:rounded-2xl">
             <Image
-              src={heroImage}
+              src="/assets/img/hero.png"
               alt="Shanto Karmoker"
               fill
               priority

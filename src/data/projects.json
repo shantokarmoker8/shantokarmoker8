@@ -1,0 +1,233 @@
+[
+  {
+    "id": "1",
+    "slug": "ars-soft-tech",
+    "title": "ARS Soft Tech Website",
+    "category": "Web Development",
+    "description": "A responsive website for a software company, designed to showcase its services, software solutions, and company information with modern animations and a clean user interface.",
+    "image": "/assets/projects/project-1.png",
+    "technologies": [
+      "React.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "React Icons"
+    ],
+    "features": [
+      "Responsive navigation with mobile menu",
+      "Animated hero section with call-to-action",
+      "Services section with animated cards",
+      "Software types section",
+      "FAQ section",
+      "About section",
+      "Contact section",
+      "Responsive design for mobile, tablet, and desktop"
+    ],
+    "challenges": [
+      "Creating a responsive layout for different screen sizes",
+      "Implementing smooth animations with Framer Motion",
+      "Maintaining consistent design across all sections",
+      "Building reusable UI components"
+    ],
+    "futureImprovements": [
+      "Integrate a backend for the contact form",
+      "Add an admin dashboard",
+      "Improve SEO and accessibility",
+      "Add more interactive features"
+    ],
+    "links": {
+      "github": "https://github.com/shantokarmoker8/arsSoftSolutions",
+      "live": "https://ars-soft-solutions.vercel.app/"
+    }
+  },
+  {
+    "id": "2",
+    "slug": "your-dream-house",
+    "title": "Your Dream House",
+    "category": "Real Estate",
+    "description": "A modern real estate website where users can explore properties and learn more about available housing options through a clean and responsive interface.",
+    "image": "/assets/projects/project-2.png",
+    "technologies": [
+      "React.js",
+      "React Router DOM",
+      "Tailwind CSS v4",
+      "Vite"
+    ],
+    "features": [
+      "Home page",
+      "Properties page",
+      "About page",
+      "Contact page",
+      "Client-side navigation with React Router",
+      "Reusable UI components",
+      "Responsive user interface"
+    ],
+    "challenges": [
+      "Implementing client-side routing",
+      "Maintaining consistent UI across multiple pages",
+      "Creating reusable components",
+      "Making the layout responsive"
+    ],
+    "futureImprovements": [
+      "Add property search and filtering",
+      "Add individual property details pages",
+      "Add property image galleries",
+      "Integrate property inquiry functionality",
+      "Add user authentication and property management"
+    ],
+    "links": {
+      "github": "https://github.com/shantokarmoker8/yourDreamHouse",
+      "live": "https://yourdreamhouse.vercel.app/"
+    }
+  },
+  {
+    "id": "3",
+    "slug": "shopzone",
+    "title": "ShopZone",
+    "category": "Full Stack Development",
+    "description": "A full-stack e-commerce application that allows users to browse products, view product details, manage their shopping cart, and interact with an authentication system.",
+    "image": "/assets/projects/project-3.png",
+    "technologies": [
+      "React.js",
+      "Tailwind CSS",
+      "React Router",
+      "Axios",
+      "JWT Authentication"
+    ],
+    "features": [
+      "Product browsing",
+      "Product details",
+      "Shopping cart functionality",
+      "JWT-based authentication",
+      "Separate frontend and backend repositories",
+      "API integration using Axios",
+      "Responsive user interface"
+    ],
+    "challenges": [
+      "Connecting frontend and backend APIs",
+      "Managing cart data and application state",
+      "Implementing JWT authentication",
+      "Handling API responses and errors"
+    ],
+    "futureImprovements": [
+      "Add product search, filtering, and sorting",
+      "Integrate a payment gateway",
+      "Add order tracking",
+      "Build an admin dashboard",
+      "Add product recommendations"
+    ],
+    "links": {
+      "github": "https://github.com/shantokarmoker8/shopZone-frontend",
+      "backendGithub": "https://github.com/shantokarmoker8/shopZone-backend",
+      "live": "https://shopzone-shanto.vercel.app/"
+    }
+  },
+  {
+    "id": "4",
+    "slug": "business-site",
+    "title": "Business Site",
+    "category": "Web Development",
+    "description": "A modern and professional multi-page business website built with React and Tailwind CSS, featuring a clean light green and white theme with dedicated company, services, and contact pages.",
+    "image": "/assets/projects/project-4.png",
+    "technologies": [
+      "React 19",
+      "React Router",
+      "Tailwind CSS v4",
+      "Vite",
+      "React Icons",
+      "Google Fonts"
+    ],
+    "features": [
+      "Hero section with call-to-action",
+      "Statistics section",
+      "Features section",
+      "About section",
+      "Testimonials section",
+      "Call-to-action section",
+      "About, Services, and Contact pages",
+      "Custom 404 page",
+      "Reusable Navbar and Footer",
+      "ScrollToTop functionality",
+      "Responsive layouts",
+      "Playfair Display and DM Sans typography"
+    ],
+    "challenges": [
+      "Maintaining design consistency across multiple pages",
+      "Building reusable components",
+      "Creating responsive layouts",
+      "Designing full-width sections for desktop screens"
+    ],
+    "futureImprovements": [
+      "Integrate a backend for the contact form",
+      "Add an admin dashboard",
+      "Improve SEO and accessibility",
+      "Add more interactive features"
+    ],
+    "links": {
+      "github": "https://github.com/shantokarmoker8/business-site",
+      "live": "https://business-site-mu-sage.vercel.app/"
+    }
+  },
+  {
+    "id": "5",
+    "slug": "moto-rush",
+    "title": "Moto Rush",
+    "category": "Game Development",
+    "description": "A 3D browser-based bike racing game built with Three.js and GSAP. Players can control a motorcycle, avoid obstacles, accelerate, and use nitro while racing.",
+    "image": "/assets/projects/project-5.png",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Three.js",
+      "GSAP"
+    ],
+    "features": [
+      "3D browser-based racing gameplay",
+      "Motorcycle movement and controls",
+      "Obstacle avoidance",
+      "Acceleration and braking",
+      "Nitro boost",
+      "Pause functionality",
+      "Mobile touch controls"
+    ],
+    "challenges": [
+      "Working with 3D objects and scenes using Three.js",
+      "Implementing smooth animations with GSAP",
+      "Managing player movement and game interactions",
+      "Handling keyboard and mobile touch controls"
+    ],
+    "futureImprovements": [
+      "Add multiple levels",
+      "Introduce different motorcycles",
+      "Add a high-score system",
+      "Improve mobile gameplay",
+      "Add sound effects and background music"
+    ],
+    "links": {
+      "github": "https://github.com/shantokarmoker8/motoRushGame",
+      "live": "https://moto-rush-game.vercel.app/"
+    },
+    "controls": [
+      {
+        "key": "← →",
+        "action": "Change lane"
+      },
+      {
+        "key": "↑",
+        "action": "Accelerate"
+      },
+      {
+        "key": "↓",
+        "action": "Brake"
+      },
+      {
+        "key": "SPACE",
+        "action": "Nitro boost"
+      },
+      {
+        "key": "P",
+        "action": "Pause game"
+      }
+    ]
+  }
+]

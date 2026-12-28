@@ -3,47 +3,17 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
+
 import {
   FiGithub,
   FiExternalLink,
   FiArrowLeft,
   FiArrowUpRight,
-  FiImage,
 } from "react-icons/fi";
 
-const projects = [
-  {
-    id: "cash-khata",
-    title: "Cash Khata",
-    description:
-      "A digital cash management application designed to track transactions and manage daily financial records efficiently.",
-    images: [] as string[],
-    technologies: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/shantokarmoker8/cash-khata",
-    live: "",
-  },
-  {
-    id: "mobile-shop-management",
-    title: "Mobile Shop Management",
-    description:
-      "A shop management solution for organizing products, tracking sales, and managing daily business operations.",
-    images: [] as string[],
-    technologies: ["React", "Express", "MongoDB", "Tailwind CSS"],
-    github: "https://github.com/shantokarmoker8/mobile-shop-management",
-    live: "",
-  },
-  {
-    id: "eventhive",
-    title: "EventHive",
-    description:
-      "An event management platform designed to manage events, bookings, and attendee information through APIs.",
-    images: [] as string[],
-    technologies: ["Node.js", "Express", "TypeScript", "PostgreSQL"],
-    github: "https://github.com/shantokarmoker8/learnNodeJs",
-    live: "",
-  },
-];
+import { projects } from "@/data/projects";
 
 export default function AllProjectsPage() {
   return (
@@ -52,6 +22,7 @@ export default function AllProjectsPage() {
 
       <section className="w-full bg-white pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+
           {/* Page Heading */}
           <div className="mb-8 sm:mb-10">
             <Link
@@ -103,23 +74,13 @@ export default function AllProjectsPage() {
               >
                 {/* Project Image */}
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#dfe3df]">
-                  {project.images.length > 0 ? (
-                    <img
-                      src={project.images[0]}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-black/35">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/70">
-                        <FiImage className="text-3xl" />
-                      </div>
-
-                      <span className="text-[10px] font-medium uppercase tracking-[0.15em]">
-                        Project Preview
-                      </span>
-                    </div>
-                  )}
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
 
                 {/* Project Content */}
@@ -153,7 +114,7 @@ export default function AllProjectsPage() {
                   {/* Action Buttons */}
                   <div className="mt-auto grid grid-cols-3 gap-2 border-t border-black/10 pt-4">
                     <a
-                      href={project.github}
+                      href={project.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub"
@@ -164,9 +125,9 @@ export default function AllProjectsPage() {
                       <span className="hidden sm:inline">GitHub</span>
                     </a>
 
-                    {project.live ? (
+                    {project.links.live ? (
                       <a
-                        href={project.live}
+                        href={project.links.live}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Live Demo"
@@ -190,7 +151,7 @@ export default function AllProjectsPage() {
                     )}
 
                     <Link
-                      href={`/projects/${project.id}`}
+                      href={`/projects/${project.slug}`}
                       aria-label="Project Details"
                       title="Project Details"
                       className="inline-flex items-center justify-center gap-1 rounded-md bg-primary px-2 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
