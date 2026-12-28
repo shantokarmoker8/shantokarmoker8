@@ -1,0 +1,46 @@
+
+[
+  {
+    "id": "1",
+    "slug": "my-journey-into-web-development",
+    "title": "My Journey into Web Development",
+    "category": "Learning Journey",
+    "excerpt": "My journey from studying Computer Technology to exploring modern web development and building my programming skills.",
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900",
+    "publishedAt": "2026-12-29",
+    "readTime": "4 min read",
+    "tags": [
+      "Web Development",
+      "Learning",
+      "Programming"
+    ],
+    "content": [
+      "My interest in technology started with my academic background in Computer Technology. Over time, I became more interested in understanding how websites and web applications work.",
+      "I started exploring frontend development and gradually worked with HTML, CSS, JavaScript, and React. I also completed the freeCodeCamp Legacy Front End Development Libraries curriculum, which helped me strengthen my understanding of frontend development.",
+      "As I continued learning, I became interested in backend development and started exploring technologies such as Node.js, Express, MongoDB, and PostgreSQL.",
+      "I am still learning and improving my skills. My goal is to build useful web applications and continue growing as a developer."
+    ]
+  },
+  {
+    "id": "2",
+    "slug": "learning-by-building-projects",
+    "title": "Learning by Building Projects",
+    "category": "Project Experience",
+    "excerpt": "Why building practical projects has become an important part of my learning process as a web application developer.",
+    "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900",
+    "publishedAt": "2026-12-29",
+    "readTime": "4 min read",
+    "tags": [
+      "Projects",
+      "Problem Solving",
+      "Development"
+    ],
+    "content": [
+      "Learning programming concepts is important, but applying those concepts in practical projects is another valuable part of the journey.",
+      "While learning web development, I started building different types of projects. These include responsive websites, frontend applications, full-stack applications, and a browser-based 3D bike racing game.",
+      "Working on different projects has helped me understand component structure, application logic, responsive layouts, API integration, and the importance of organizing code.",
+      "Not everything works perfectly on the first attempt. Debugging errors and finding solutions are also part of the development process.",
+      "I want to keep building more practical applications, improve my problem-solving skills, and explore AI-powered automation in future projects."
+    ]
+  }
+]
